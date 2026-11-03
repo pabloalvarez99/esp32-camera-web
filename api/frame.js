@@ -1,16 +1,5 @@
-import { timingSafeEqual } from 'node:crypto';
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  const expected = process.env.VIEW_PASSWORD;
-  if (!expected) return res.status(503).end('Visor pendiente de configuración');
-  const auth = req.headers.authorization || '';
-  const credentials = auth.startsWith('Basic ') ? Buffer.from(auth.slice(6), 'base64').toString() : '';
-  const password = Buffer.from(credentials.slice(credentials.indexOf(':') + 1));
-  const wanted = Buffer.from(expected);
-  if (password.length !== wanted.length || !timingSafeEqual(password, wanted)) {
-    res.setHeader('WWW-Authenticate', 'Basic realm="Camara"');
-    return res.status(401).end('Acceso requerido');
-  }
   if (!process.env.BRIDGE_URL || !process.env.BRIDGE_TOKEN) return res.status(503).end('Puente pendiente');
   try {
     const upstream = await fetch(new URL('/capture', process.env.BRIDGE_URL), {
