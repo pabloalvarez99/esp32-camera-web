@@ -62,11 +62,3 @@ pause.onclick=()=>{
 };
 document.addEventListener('visibilitychange',()=>{clearTimeout(timer);frameSequence++;stopPresence('Página inactiva · contador en pausa');if(!document.hidden && running) update();});
 window.addEventListener('pagehide',()=>{clock.stop(performance.now());persist();});
-const story=$('#story'),tale=$('#tale');
-story.onclick=async()=>{
-  story.disabled=true;tale.textContent='Claude está imaginando una historia a partir de una foto…';
-  try {const response=await fetch('/api/story',{method:'POST',signal:AbortSignal.timeout(45000)});const data=await response.json();if(!response.ok) throw new Error(data.error || 'No se pudo crear la historia');tale.textContent=data.story;}
-  catch(error) {tale.textContent=error.message;}
-  finally {story.disabled=false;}
-};
-startDetector();update();
