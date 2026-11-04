@@ -3,10 +3,10 @@ const $ = selector => document.querySelector(selector);
 const frame = $('#frame'), status = $('#status'), pause = $('#pause'), presence = $('#presence'), boxes = $('#boxes');
 function today() { const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`; }
 let day=today(),saved;
-try { saved=JSON.parse(localStorage.getItem('maca-work-time') || '{}'); } catch { saved={}; }
+try { saved=JSON.parse(localStorage.getItem('presence-work-time') || '{}'); } catch { saved={}; }
 let clock=new PresenceClock(saved?.day===day ? saved.total : 0);
 let running=true,timer,objectUrl,frameSequence=0,inferenceBusy=false,modelReady=false,lastInference=-Infinity,worker;
-function persist() { try { localStorage.setItem('maca-work-time',JSON.stringify({day,total:clock.total})); } catch {} }
+function persist() { try { localStorage.setItem('presence-work-time',JSON.stringify({day,total:clock.total})); } catch {} }
 function stopPresence(message) { clock.stop(performance.now());presence.textContent=message;boxes.replaceChildren();persist(); }
 function renderClock() {
   if(today()!==day) { day=today();clock=new PresenceClock();persist(); }
