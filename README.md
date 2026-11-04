@@ -17,4 +17,4 @@ El túnel Quick Tunnel cambia de dirección al reiniciar su proceso. En este PC,
 
 ## Contador de presencia
 
-El navegador carga YOLOS Tiny cuantizado desde Hugging Face mediante Transformers.js y un Web Worker. Se cuentan segundos mientras detecta alguna persona con confianza mínima de 0.6. La presencia no identifica a Persona ni mide actividad laboral. El total diario se guarda en localStorage del navegador. Se pausa al ocultar la página, pausar la cámara, perder imagen o dejar de recibir detecciones recientes. No cuenta con la página cerrada ni comparte el total entre dispositivos.
+El navegador carga YOLOS Tiny cuantizado desde Hugging Face mediante Transformers.js y un Web Worker. Se cuentan segundos mientras detecta alguna persona con confianza mínima de 0.6. La presencia no identifica a nadie ni mide actividad laboral. El total diario se guarda en localStorage del navegador. Se pausa al ocultar la página, pausar la cámara, perder imagen o dejar de recibir detecciones recientes. No cuenta con la página cerrada ni comparte el total entre dispositivos.
