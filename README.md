@@ -15,3 +15,7 @@ Ejecuta `node --env-file=.env.local bridge.mjs` y conecta un túnel al puerto `1
 El túnel Quick Tunnel cambia de dirección al reiniciar su proceso. En este PC, `esp32-camera-sync.timer` comprueba la dirección cada minuto y `sync-tunnel.mjs` actualiza Vercel cuando cambia. Valida primero que el nuevo túnel entregue una imagen y guarda la dirección local solo después de desplegar correctamente. Necesita la sesión de Vercel CLI vigente. Puedes consultar `journalctl --user -u esp32-camera-sync`. Para una dirección estable sin redespliegues, configura un túnel de Cloudflare con nombre y dominio propio.
 
 El visor es público para quienes tengan su URL. El token del puente sigue siendo privado. El botón de historias envía una foto a Claude solo al pulsarlo. Configura `ANTHROPIC_API_KEY` en Vercel para activarlo. Solo se publican `public/` y la función `api/frame.js`.
+
+## Contador de presencia
+
+El navegador carga YOLOS Tiny cuantizado desde Hugging Face mediante Transformers.js y un Web Worker. Se cuentan segundos mientras detecta alguna persona con confianza mínima de 0.6. La presencia no identifica a Maca ni mide actividad laboral. El total diario se guarda en localStorage del navegador. Se pausa al ocultar la página, pausar la cámara, perder imagen o dejar de recibir detecciones recientes. No cuenta con la página cerrada ni comparte el total entre dispositivos.
